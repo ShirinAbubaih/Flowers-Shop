@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Cart</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia&display=swap">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Sofia', sans-serif;
+      margin: 0;
+      background: #CCE7C9;
+      font-size: 18px;
+    }
+
+    /* Topnav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #333;
+      overflow: hidden;
+    }
+
+    .topnav a {
+      float: left;
+      display: block;
+      color: #f2f2f2;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+    }
+
+    .topnav a img {
+      vertical-align: middle;
+      margin-right: 8px;
+      height: 24px;
+    }
+
+    .topnav a:hover {
+      background-color: #ddd;
+      color: black;
+    }
+
+    .topnav a.active {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .dropbtn {
+      color: white;
+      padding: 16px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      width: 100%;
+
+    }
+
+    .dropdown-content {
+      display: none;
+      position: relative;
+      background-color: #f9f9f9;
+      width: 100%;
+      box-shadow: inset 0px 8px 16px 0px rgba(0,0,0,0.1);
+      flex-direction: column;
+    }
+
+    .dropdown-content a {
+      padding: 14px 20px;
+    }
+
+    .dropdown-content a:hover {background-color: #f1f1f1}
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }/*end nav*/
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 40px;
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #7CB56E;
+      color: white;
+      font-size: 18px;
+    }
+
+    td img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .quantity-controls {
+      display: inline-flex;
+      align-items: center;
+      background: #D98136;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .quantity-controls button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 20px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .quantity-controls span {
+      margin: 0 10px;
+      font-size: 18px;
+      color: black;
+      background: white;
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .grand-total {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    /* checkout */
+    button {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      outline-offset: 4px;
+      transition: filter 250ms;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .shadow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: hsl(0deg 0% 0% / 0.25);
+      will-change: transform;
+      transform: translateY(2px);
+      transition: transform
+      600ms
+      cubic-bezier(.3, .7, .4, 1);
+    }
+
+    .edge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: linear-gradient(
+              to left,
+              #4b6F69 0%,
+              #2b6d59 8%,
+              #2b6d59 92%,
+              #4b6F69 100%
+      );
+    }
+
+    .front {
+      display: block;
+      position: relative;
+      padding: 12px 27px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      color: white;
+      background: #337D66;
+      will-change: transform;
+      transform: translateY(-4px);
+      transition: transform
+      600ms
+      cubic-bezier(.3, .7, .4, 1);
+    }
+
+    button:hover {
+      filter: brightness(110%);
+    }
+
+    button:hover .front {
+      transform: translateY(-6px);
+      transition: transform
+      250ms
+      cubic-bezier(.3, .7, .4, 1.5);
+    }
+
+    button:active .front {
+      transform: translateY(-2px);
+      transition: transform 34ms;
+    }
+
+    button:hover .shadow {
+      transform: translateY(4px);
+      transition: transform
+      250ms
+      cubic-bezier(.3, .7, .4, 1.5);
+    }
+
+    button:active .shadow {
+      transform: translateY(1px);
+      transition: transform 34ms;
+    }
+
+    button:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="Home.html"><img src="Logo_w.png" alt="">Flowers Shop</a>
+  <a href="Home.html">Home</a>
+  <div class="dropdown" style="background-color: #f9f9f9">
+    <a class="dropbtn" href="Shop.html">Shop</a>
+    <div class="dropdown-content">
+      <a href="Shop.html">Flowers</a>
+      <a href="Shop2.html">Plant &amp; Seeds</a>
+      <a href="Shop3.html">Fertilizer</a>
+    </div>
+  </div>
+  <a href="Bouquet.html">Bouquet</a>
+  <a href="DIY.html">DIY Tutorials</a>
+  <a class="active" href="Cart.html">Cart<span class="cart-count"></span></a>
+  <a href="About_us.html">About Us</a>
+  <a href="Profile_Page.html" style="float:right;"><img src="profile-picture.png" alt="">Profile</a>
+</div>
+
+<div>
+<table>
+  <thead>
+  <tr>
+    <th>ITEMS</th>
+    <th>PRICE</th>
+    <th>QUANTITY</th>
+    <th>TOTAL</th>
+  </tr>
+  </thead>
+  <tbody id="cart-items"></tbody>
+</table>
+</div>
+
+<p id="empty-msg" style="display:none; text-align:center; font-size:22px; margin:40px 0;">
+  Your cart is empty. <a href="Shop.html">Start shopping</a>
+</p>
+
+<div class="grand-total" id="grand-total">GRAND TOTAL: 0 ₪</div>
+<button id="checkout-btn" style="float: right">
+  <span class="shadow"></span>
+  <span class="edge"></span>
+  <span class="front text"> Checkout </span>
+</button>
+
+<script src="auth.js"></script>
+<script src="cart.js"></script>
+<script>
+  const tbody = document.getElementById('cart-items');
+  const totalEl = document.getElementById('grand-total');
+  const emptyMsg = document.getElementById('empty-msg');
+  const checkoutBtn = document.getElementById('checkout-btn');
+
+  function cell(text) {
+    const td = document.createElement('td');
+    td.textContent = text;
+    return td;
+  }
+
+  function render() {
+    const items = Cart.items();
+    tbody.innerHTML = '';
+    let grand = 0;
+
+    items.forEach(function (item) {
+      const total = item.price * item.qty;
+      grand += total;
+
+      const tr = document.createElement('tr');
+
+      const first = document.createElement('td');
+      if (item.image) {
+        const img = document.createElement('img');
+        img.src = item.image;
+        img.alt = item.name;
+        first.appendChild(img);
+      }
+      const label = document.createElement('div');
+      label.textContent = item.name;
+      first.appendChild(label);
+      tr.appendChild(first);
+
+      tr.appendChild(cell(item.price + ' ₪'));
+
+      const qtyTd = document.createElement('td');
+      const controls = document.createElement('div');
+      controls.className = 'quantity-controls';
+      const minus = document.createElement('button');
+      minus.textContent = '-';
+      minus.onclick = function () { Cart.setQty(item.name, item.qty - 1); render(); };
+      const span = document.createElement('span');
+      span.textContent = item.qty;
+      const plus = document.createElement('button');
+      plus.textContent = '+';
+      plus.onclick = function () { Cart.setQty(item.name, item.qty + 1); render(); };
+      const remove = document.createElement('button');
+      remove.textContent = '✕';
+      remove.title = 'Remove';
+      remove.onclick = function () { Cart.remove(item.name); render(); };
+      controls.append(minus, span, plus, remove);
+      qtyTd.appendChild(controls);
+      tr.appendChild(qtyTd);
+
+      const totalTd = cell(total + ' ₪');
+      totalTd.className = 'item-total';
+      tr.appendChild(totalTd);
+
+      tbody.appendChild(tr);
+    });
+
+    totalEl.textContent = 'GRAND TOTAL: ' + grand + ' ₪';
+    emptyMsg.style.display = items.length ? 'none' : 'block';
+    checkoutBtn.style.display = items.length ? '' : 'none';
+  }
+
+  checkoutBtn.addEventListener('click', function () {
+    if (!Cart.items().length) return;
+    if (!Auth.current()) { location.href = 'Login.html?next=Cart.html'; return; }
+    Cart.clear();
+    render();
+    emptyMsg.textContent = 'Thank you for your order! 🌸';
+    emptyMsg.style.display = 'block';
+  });
+
+  render();
+</script>
+
+</body>
+</html>

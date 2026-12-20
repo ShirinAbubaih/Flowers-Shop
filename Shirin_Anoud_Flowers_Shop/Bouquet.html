@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bouquet</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia&display=swap">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sofia', sans-serif;
+            margin: 0;
+            background: #CCE7C9;
+            font-size: 18px;
+        }
+
+        .header {
+            padding: 30px;
+            text-align: center;
+            background: #CCE7C9;
+        }
+
+        .header h1 {
+            font-size: 50px;
+            margin: 0;
+        }
+
+        /* Topnav */
+        .topnav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #333;
+            overflow: hidden;
+            margin-top: 0px;
+            margin-block-end: 40px;
+        }
+
+        .topnav a {
+            float: left;
+            display: block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        .topnav a img {
+            vertical-align: middle;
+            margin-right: 8px;
+            height: 24px;
+        }
+
+        .topnav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .topnav a.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .dropbtn {
+            color: white;
+            padding: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropdown {
+            width: 100%;
+
+        }
+
+        .dropdown-content {
+            display: none;
+            position: relative;
+            background-color: #f9f9f9;
+            width: 100%;
+            box-shadow: inset 0px 8px 16px 0px rgba(0,0,0,0.1);
+            flex-direction: column;
+        }
+
+        .dropdown-content a {
+            padding: 14px 20px;
+        }
+
+        .dropdown-content a:hover {background-color: #f1f1f1}
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-card {
+            background-color: #e6f3d9;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .product-card h2 {
+            font-size: 20px;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .price {
+            font-size: 18px;
+            color: #555;
+            margin: 5px 0 15px;
+        }
+
+        /*rating stars*/
+        .rating:not(:checked) > input {
+            position: absolute;
+            appearance: none;
+        }
+
+        .rating:not(:checked) > label {
+            float: revert;
+            cursor: pointer;
+            font-size: 30px;
+            color: #666;
+        }
+
+        .rating:not(:checked) > label:before {
+            content: '★';
+        }
+
+        .rating > input:checked + label:hover,
+        .rating > input:checked + label:hover ~ label,
+        .rating > input:checked ~ label:hover,
+        .rating > input:checked ~ label:hover ~ label,
+        .rating > label:hover ~ input:checked ~ label {
+            color: #e58e09;
+        }
+
+        .rating:not(:checked) > label:hover,
+        .rating:not(:checked) > label:hover ~ label {
+            color: #ff9e0b;
+        }
+
+        .rating > input:checked ~ label {
+            color: #ffa723;
+        }
+
+        /*Add to Cart*/
+
+        button {
+            position: relative;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            outline-offset: 4px;
+            transition: filter 250ms;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .shadow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            background: hsl(0deg 0% 0% / 0.25);
+            will-change: transform;
+            transform: translateY(2px);
+            transition: transform
+            600ms
+            cubic-bezier(.3, .7, .4, 1);
+        }
+
+        .edge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            background: linear-gradient(
+                    to left,
+                    #4b6F69 0%,
+                    #2b6d59 8%,
+                    #2b6d59 92%,
+                    #4b6F69 100%
+            );
+        }
+
+        .front {
+            display: block;
+            position: relative;
+            padding: 12px 27px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            color: white;
+            background: #337D66;
+            will-change: transform;
+            transform: translateY(-4px);
+            transition: transform
+            600ms
+            cubic-bezier(.3, .7, .4, 1);
+        }
+
+        button:hover {
+            filter: brightness(110%);
+        }
+
+        button:hover .front {
+            transform: translateY(-6px);
+            transition: transform
+            250ms
+            cubic-bezier(.3, .7, .4, 1.5);
+        }
+
+        button:active .front {
+            transform: translateY(-2px);
+            transition: transform 34ms;
+        }
+
+        button:hover .shadow {
+            transform: translateY(4px);
+            transition: transform
+            250ms
+            cubic-bezier(.3, .7, .4, 1.5);
+        }
+
+        button:active .shadow {
+            transform: translateY(1px);
+            transition: transform 34ms;
+        }
+
+        button:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        footer {
+            background-color: #7CB56E;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+        }
+    
+        .rating { display: flex; flex-direction: row-reverse; justify-content: center; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="Home.html"><img src="Logo_w.png" alt="">Flowers Shop</a>
+  <a href="Home.html">Home</a>
+  <div class="dropdown" style="background-color: #f9f9f9">
+    <a class="dropbtn" href="Shop.html">Shop</a>
+    <div class="dropdown-content">
+      <a href="Shop.html">Flowers</a>
+      <a href="Shop2.html">Plant &amp; Seeds</a>
+      <a href="Shop3.html">Fertilizer</a>
+    </div>
+  </div>
+  <a class="active" href="Bouquet.html">Bouquet</a>
+  <a href="DIY.html">DIY Tutorials</a>
+  <a href="Cart.html">Cart<span class="cart-count"></span></a>
+  <a href="About_us.html">About Us</a>
+  <a href="Profile_Page.html" style="float:right;"><img src="profile-picture.png" alt="">Profile</a>
+</div>
+
+
+<div class="container">
+    <div class="product-card" data-rating="4" data-price="22">
+        <img src="flower1.png" onerror="this.onerror=null;this.src='flower1.svg'" alt="Spring Bouquet">
+        <h2>Spring Bouquet</h2>
+        <p class="price">22 ₪</p>
+        <button>
+            <span class="shadow"></span>
+            <span class="edge"></span>
+            <span class="front text"> Add to Cart </span>
+        </button>
+        <div class="rating">
+            <input value="5" name="rate1" id="star1_5" type="radio">
+            <label title="5 stars" for="star1_5"></label>
+            <input value="4" name="rate1" id="star1_4" type="radio" checked>
+            <label title="4 stars" for="star1_4"></label>
+            <input value="3" name="rate1" id="star1_3" type="radio">
+            <label title="3 stars" for="star1_3"></label>
+            <input value="2" name="rate1" id="star1_2" type="radio">
+            <label title="2 stars" for="star1_2"></label>
+            <input value="1" name="rate1" id="star1_1" type="radio">
+            <label title="1 stars" for="star1_1"></label>
+        </div>
+    </div>
+    <div class="product-card" data-rating="4.5" data-price="35">
+        <img src="flower2.png" onerror="this.onerror=null;this.src='flower2.svg'" alt="Rose Bouquet">
+        <h2>Rose Bouquet</h2>
+        <p class="price">35 ₪</p>
+        <button>
+            <span class="shadow"></span>
+            <span class="edge"></span>
+            <span class="front text"> Add to Cart </span>
+        </button>
+        <div class="rating">
+            <input value="5" name="rate2" id="star2_5" type="radio">
+            <label title="5 stars" for="star2_5"></label>
+            <input value="4" name="rate2" id="star2_4" type="radio" checked>
+            <label title="4 stars" for="star2_4"></label>
+            <input value="3" name="rate2" id="star2_3" type="radio">
+            <label title="3 stars" for="star2_3"></label>
+            <input value="2" name="rate2" id="star2_2" type="radio">
+            <label title="2 stars" for="star2_2"></label>
+            <input value="1" name="rate2" id="star2_1" type="radio">
+            <label title="1 stars" for="star2_1"></label>
+        </div>
+    </div>
+    <div class="product-card" data-rating="3.5" data-price="18">
+        <img src="flower3.png" onerror="this.onerror=null;this.src='flower3.svg'" alt="Daisy Bouquet">
+        <h2>Daisy Bouquet</h2>
+        <p class="price">18 ₪</p>
+        <button>
+            <span class="shadow"></span>
+            <span class="edge"></span>
+            <span class="front text"> Add to Cart </span>
+        </button>
+        <div class="rating">
+            <input value="5" name="rate3" id="star3_5" type="radio">
+            <label title="5 stars" for="star3_5"></label>
+            <input value="4" name="rate3" id="star3_4" type="radio" checked>
+            <label title="4 stars" for="star3_4"></label>
+            <input value="3" name="rate3" id="star3_3" type="radio">
+            <label title="3 stars" for="star3_3"></label>
+            <input value="2" name="rate3" id="star3_2" type="radio">
+            <label title="2 stars" for="star3_2"></label>
+            <input value="1" name="rate3" id="star3_1" type="radio">
+            <label title="1 stars" for="star3_1"></label>
+        </div>
+    </div>
+    <div class="product-card" data-rating="5" data-price="28">
+        <img src="flower4.png" onerror="this.onerror=null;this.src='flower4.svg'" alt="Lavender Bouquet">
+        <h2>Lavender Bouquet</h2>
+        <p class="price">28 ₪</p>
+        <button>
+            <span class="shadow"></span>
+            <span class="edge"></span>
+            <span class="front text"> Add to Cart </span>
+        </button>
+        <div class="rating">
+            <input value="5" name="rate4" id="star4_5" type="radio" checked>
+            <label title="5 stars" for="star4_5"></label>
+            <input value="4" name="rate4" id="star4_4" type="radio">
+            <label title="4 stars" for="star4_4"></label>
+            <input value="3" name="rate4" id="star4_3" type="radio">
+            <label title="3 stars" for="star4_3"></label>
+            <input value="2" name="rate4" id="star4_2" type="radio">
+            <label title="2 stars" for="star4_2"></label>
+            <input value="1" name="rate4" id="star4_1" type="radio">
+            <label title="1 stars" for="star4_1"></label>
+        </div>
+    </div>
+</div>
+
+<footer>
+    Contact us: shirinabubaih@gmail.com | +123 456 7890 <br>
+    &copy; 2025 Shirin & Anoud Flowers Shop - All rights reserved.
+</footer>
+
+
+
+<script src="auth.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>

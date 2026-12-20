@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DIY Tutorials</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia&display=swap">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sofia', sans-serif;
+            margin: 0;
+            background: #CCE7C9;
+            font-size: 18px;
+        }
+
+        .header {
+            padding: 30px;
+            text-align: center;
+            background: #CCE7C9;
+        }
+
+        .header h1 {
+            font-size: 50px;
+            margin: 0;
+        }
+
+        /* Topnav */
+        .topnav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #333;
+            overflow: hidden;
+        }
+
+        .topnav a {
+            float: left;
+            display: block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        .topnav a img {
+            vertical-align: middle;
+            margin-right: 8px;
+            height: 24px;
+        }
+
+        .topnav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .topnav a.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .dropbtn {
+            color: white;
+            padding: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropdown {
+            width: 100%;
+
+        }
+
+        .dropdown-content {
+            display: none;
+            position: relative;
+            background-color: #f9f9f9;
+            width: 100%;
+            box-shadow: inset 0px 8px 16px 0px rgba(0,0,0,0.1);
+            flex-direction: column;
+        }
+
+        .dropdown-content a {
+            padding: 14px 20px;
+        }
+
+        .dropdown-content a:hover {background-color: #f1f1f1}
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-card {
+            background-color: #e6f3d9;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            height: auto;
+            width: 100%;
+        }
+
+
+        .product-card iframe {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9; /* Maintain YouTube standard ratio */
+            border-radius: 10px;
+        }
+
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .product-card h2 {
+            font-size: 20px;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .price {
+            font-size: 18px;
+            color: #555;
+            margin: 5px 0 15px;
+        }
+
+        /*Add*/
+
+        button {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            background: #4CAF50;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+            background: #4CAF50;
+        }
+
+        button,
+        button span {
+            transition: 200ms;
+        }
+
+        button .text {
+            transform: translateX(35px);
+            color: white;
+            font-weight: bold;
+        }
+
+        button .icon {
+            position: absolute;
+            border-left: 1px solid #007300;
+            transform: translateX(200px);
+            height: 40px;
+            width: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button svg {
+            width: 15px;
+            fill: #eee;
+        }
+
+        button:hover {
+            background: #00a600;
+        }
+
+        button:active {
+            background: #00cc00;
+        }
+
+        button:hover .text {
+            color: transparent;
+        }
+
+        button:hover .icon {
+            width: 150px;
+            border-left: none;
+            transform: translateX(0);
+        }
+
+        button:focus {
+            outline: none;
+        }
+
+        button:active .icon svg {
+            transform: scale(0.8);
+        }
+
+        .buttonSpan {
+            color: white;
+            margin: 150px;
+            font-size: 30px;
+        }
+
+        footer {
+            background-color: #7CB56E;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+        }
+    
+        .product-card iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+    </style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="Home.html"><img src="Logo_w.png" alt="">Flowers Shop</a>
+  <a href="Home.html">Home</a>
+  <div class="dropdown" style="background-color: #f9f9f9">
+    <a class="dropbtn" href="Shop.html">Shop</a>
+    <div class="dropdown-content">
+      <a href="Shop.html">Flowers</a>
+      <a href="Shop2.html">Plant &amp; Seeds</a>
+      <a href="Shop3.html">Fertilizer</a>
+    </div>
+  </div>
+  <a href="Bouquet.html">Bouquet</a>
+  <a class="active" href="DIY.html">DIY Tutorials</a>
+  <a href="Cart.html">Cart<span class="cart-count"></span></a>
+  <a href="About_us.html">About Us</a>
+  <a href="Profile_Page.html" style="float:right;"><img src="profile-picture.png" alt="">Profile</a>
+</div>
+
+<div class="container">
+
+    <div>
+        <button class="noselect">
+            <span class="text">Add your tutorial</span>
+            <span class="icon">
+                <svg
+                viewBox="0 0 24 24"
+                height="24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"></svg>
+                <span class="buttonSpan">+</span></span>
+        </button>
+    </div>
+
+    <div class="product-card">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/fpq7DejcJwM?si=Bmwfqk_wQcPLFcqS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <div class="product-card" data-rating="4.5">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/K5d7nMYrinM?si=j7meOIxsFwZMpl4C" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <div class="product-card" data-rating="3.5">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/VIrXY3c2-t4?si=zPZofVkFUqyyWVF6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div>
+
+<footer>
+    Contact us: shirinabubaih@gmail.com | +123 456 7890 <br>
+    &copy; 2025 Shirin & Anoud Flowers Shop - All rights reserved.
+</footer>
+
+<script>
+    document.querySelector('button.noselect').addEventListener('click', function () {
+        const url = prompt("Enter the YouTube video URL:");
+        if (!url) return;
+        let videoId = null;
+        try {
+            const u = new URL(url.trim());
+            const host = u.hostname.replace(/^www\./, '');
+            if (host === 'youtu.be') videoId = u.pathname.slice(1);
+            else if (host.endsWith('youtube.com')) {
+                if (u.pathname === '/watch') videoId = u.searchParams.get('v');
+                else if (/^\/(shorts|embed)\//.test(u.pathname)) videoId = u.pathname.split('/')[2];
+            }
+        } catch (e) { /* not a URL */ }
+        if (!videoId || !/^[\w-]{11}$/.test(videoId)) {
+            alert("Please enter a valid YouTube video URL.");
+            return;
+        }
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${videoId}`;
+        iframe.title = "YouTube video player";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.appendChild(iframe);
+        document.querySelector('.container').appendChild(card);
+    });
+</script>
+
+
+<script src="auth.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>

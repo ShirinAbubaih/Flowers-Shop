@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fertilizer</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia&display=swap">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Sofia', sans-serif;
+      margin: 0;
+      background: #CCE7C9;
+      font-size: 18px;
+    }
+
+    /* Header */
+    .header {
+      padding: 30px;
+      text-align: center;
+      background: #CCE7C9;
+    }
+
+    .header h1 {
+      font-size: 50px;
+      margin: 0;
+    }
+
+    /* Topnav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #333;
+      overflow: hidden;
+      margin-top: 0px;
+      margin-block-end: 40px;
+    }
+
+    .topnav a {
+      float: left;
+      display: block;
+      color: #f2f2f2;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+    }
+
+    .topnav a img {
+      vertical-align: middle;
+      margin-right: 8px;
+      height: 24px;
+    }
+
+    .topnav a:hover {
+      background-color: #ddd;
+      color: black;
+    }
+
+    .topnav a.active {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .dropbtn {
+      color: white;
+      padding: 16px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      width: 100%;
+
+    }
+
+    .dropdown-content {
+      display: none;
+      position: relative;
+      background-color: #f9f9f9;
+      width: 100%;
+      box-shadow: inset 0px 8px 16px 0px rgba(0,0,0,0.1);
+      flex-direction: column;
+    }
+
+    .dropdown-content a {
+      padding: 14px 20px;
+    }
+
+    .dropdown-content a:hover {background-color: #f1f1f1}
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card */
+    .card {
+      width: min(420px, 90vw);
+      height: 400px;
+      perspective: 1000px;
+      margin: 30px;
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap; /* Allows wrapping on smaller screens */
+      justify-content: center; /* Center the cards */
+      gap: 20px; /* Add space between cards */
+    }
+
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.999s;
+    }
+
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+    }
+
+    .card-front {
+      background-color: #2b6d59;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      border: 10px solid #2b6d59;
+      border-radius: 10px;
+      justify-content: center;
+      font-size: 24px;
+      transform: rotateY(0deg);
+    }
+
+    .card-back {
+      background-color: #8CC68C;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 10px solid #8CC68C;
+      border-radius: 10px;
+      font-size: 24px;
+      transform: rotateY(180deg);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-back h2 { font-size: 26px; margin: 0 0 8px; }
+    .card-back p { font-size: 17px; margin: 6px 0; }
+    .card-back .rating { margin-top: 6px; }
+    .card-back .price { margin-bottom: 14px; }
+
+    /*rating stars*/
+    .rating:not(:checked) > input {
+      position: absolute;
+      appearance: none;
+    }
+
+    .rating:not(:checked) > label {
+      float: revert;
+      cursor: pointer;
+      font-size: 30px;
+      color: #666;
+    }
+
+    .rating:not(:checked) > label:before {
+      content: '★';
+    }
+
+    .rating > input:checked + label:hover,
+    .rating > input:checked + label:hover ~ label,
+    .rating > input:checked ~ label:hover,
+    .rating > input:checked ~ label:hover ~ label,
+    .rating > label:hover ~ input:checked ~ label {
+      color: #e58e09;
+    }
+
+    .rating:not(:checked) > label:hover,
+    .rating:not(:checked) > label:hover ~ label {
+      color: #ff9e0b;
+    }
+
+    .rating > input:checked ~ label {
+      color: #ffa723;
+    }
+
+
+
+    /* Responsive Design */
+    @media screen and (max-width: 800px) {
+      .leftcolumn, .rightcolumn {
+        flex: 100%;
+        padding: 0;
+      }
+    }
+
+    @media screen and (max-width: 400px) {
+      .topnav a {
+        float: none;
+        width: 100%;
+        text-align: left;
+      }
+    }
+
+    /* Add to Cart */
+    button {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      outline-offset: 4px;
+      transition: filter 250ms;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .shadow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: hsl(0deg 0% 0% / 0.25);
+      will-change: transform;
+      transform: translateY(2px);
+      transition: transform
+      600ms
+      cubic-bezier(.3, .7, .4, 1);
+    }
+
+    .edge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: linear-gradient(
+              to left,
+              #4b6F69 0%,
+              #2b6d59 8%,
+              #2b6d59 92%,
+              #4b6F69 100%
+      );
+    }
+
+    .front {
+      display: block;
+      position: relative;
+      padding: 12px 27px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      color: white;
+      background: #337D66;
+      will-change: transform;
+      transform: translateY(-4px);
+      transition: transform
+      600ms
+      cubic-bezier(.3, .7, .4, 1);
+    }
+
+    button:hover {
+      filter: brightness(110%);
+    }
+
+    button:hover .front {
+      transform: translateY(-6px);
+      transition: transform
+      250ms
+      cubic-bezier(.3, .7, .4, 1.5);
+    }
+
+    button:active .front {
+      transform: translateY(-2px);
+      transition: transform 34ms;
+    }
+
+    button:hover .shadow {
+      transform: translateY(4px);
+      transition: transform
+      250ms
+      cubic-bezier(.3, .7, .4, 1.5);
+    }
+
+    button:active .shadow {
+      transform: translateY(1px);
+      transition: transform 34ms;
+    }
+
+    button:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    footer {
+      background-color: #7CB56E;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+    }
+
+  
+        .rating { display: flex; flex-direction: row-reverse; justify-content: center; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="Home.html"><img src="Logo_w.png" alt="">Flowers Shop</a>
+  <a href="Home.html">Home</a>
+  <div class="dropdown" style="background-color: #f9f9f9">
+    <a class="dropbtn active" href="Shop.html">Shop</a>
+    <div class="dropdown-content">
+      <a href="Shop.html">Flowers</a>
+      <a href="Shop2.html">Plant &amp; Seeds</a>
+      <a class="active" href="Shop3.html">Fertilizer</a>
+    </div>
+  </div>
+  <a href="Bouquet.html">Bouquet</a>
+  <a href="DIY.html">DIY Tutorials</a>
+  <a href="Cart.html">Cart<span class="cart-count"></span></a>
+  <a href="About_us.html">About Us</a>
+  <a href="Profile_Page.html" style="float:right;"><img src="profile-picture.png" alt="">Profile</a>
+</div>
+
+<div class="card-container">
+  <div class="card" data-price="20">
+    <div class="card-inner">
+      <div class="card-front">
+        <img src="fertilizer1.svg" alt="All-Purpose Fertilizer">
+      </div>
+      <div class="card-back">
+        <h2>All-Purpose Fertilizer</h2>
+        <p>Balanced feed for flowers, shrubs and vegetables.</p>
+        <p class="price">20 ₪</p>
+        <button>
+          <span class="shadow"></span>
+          <span class="edge"></span>
+          <span class="front text"> Add to Cart </span>
+        </button>
+        <div class="rating">
+            <input value="5" name="rate1" id="star1_5" type="radio">
+            <label title="5 stars" for="star1_5"></label>
+            <input value="4" name="rate1" id="star1_4" type="radio">
+            <label title="4 stars" for="star1_4"></label>
+            <input value="3" name="rate1" id="star1_3" type="radio" checked>
+            <label title="3 stars" for="star1_3"></label>
+            <input value="2" name="rate1" id="star1_2" type="radio">
+            <label title="2 stars" for="star1_2"></label>
+            <input value="1" name="rate1" id="star1_1" type="radio">
+            <label title="1 stars" for="star1_1"></label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" data-price="25">
+    <div class="card-inner">
+      <div class="card-front">
+        <img src="fertilizer2.svg" alt="Bloom Booster">
+      </div>
+      <div class="card-back">
+        <h2>Bloom Booster</h2>
+        <p>High-phosphorus formula for more and bigger blooms.</p>
+        <p class="price">25 ₪</p>
+        <button>
+          <span class="shadow"></span>
+          <span class="edge"></span>
+          <span class="front text"> Add to Cart </span>
+        </button>
+        <div class="rating">
+            <input value="5" name="rate2" id="star2_5" type="radio">
+            <label title="5 stars" for="star2_5"></label>
+            <input value="4" name="rate2" id="star2_4" type="radio">
+            <label title="4 stars" for="star2_4"></label>
+            <input value="3" name="rate2" id="star2_3" type="radio" checked>
+            <label title="3 stars" for="star2_3"></label>
+            <input value="2" name="rate2" id="star2_2" type="radio">
+            <label title="2 stars" for="star2_2"></label>
+            <input value="1" name="rate2" id="star2_1" type="radio">
+            <label title="1 stars" for="star2_1"></label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" data-price="18">
+    <div class="card-inner">
+      <div class="card-front">
+        <img src="fertilizer3.svg" alt="Organic Compost">
+      </div>
+      <div class="card-back">
+        <h2>Organic Compost</h2>
+        <p>Enriches the soil and improves water retention.</p>
+        <p class="price">18 ₪</p>
+        <button>
+          <span class="shadow"></span>
+          <span class="edge"></span>
+          <span class="front text"> Add to Cart </span>
+        </button>
+        <div class="rating">
+            <input value="5" name="rate3" id="star3_5" type="radio">
+            <label title="5 stars" for="star3_5"></label>
+            <input value="4" name="rate3" id="star3_4" type="radio">
+            <label title="4 stars" for="star3_4"></label>
+            <input value="3" name="rate3" id="star3_3" type="radio" checked>
+            <label title="3 stars" for="star3_3"></label>
+            <input value="2" name="rate3" id="star3_2" type="radio">
+            <label title="2 stars" for="star3_2"></label>
+            <input value="1" name="rate3" id="star3_1" type="radio">
+            <label title="1 stars" for="star3_1"></label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" data-price="22">
+    <div class="card-inner">
+      <div class="card-front">
+        <img src="fertilizer4.svg" alt="Rose Food">
+      </div>
+      <div class="card-back">
+        <h2>Rose Food</h2>
+        <p>Slow-release feed made especially for roses.</p>
+        <p class="price">22 ₪</p>
+        <button>
+          <span class="shadow"></span>
+          <span class="edge"></span>
+          <span class="front text"> Add to Cart </span>
+        </button>
+        <div class="rating">
+            <input value="5" name="rate4" id="star4_5" type="radio">
+            <label title="5 stars" for="star4_5"></label>
+            <input value="4" name="rate4" id="star4_4" type="radio">
+            <label title="4 stars" for="star4_4"></label>
+            <input value="3" name="rate4" id="star4_3" type="radio" checked>
+            <label title="3 stars" for="star4_3"></label>
+            <input value="2" name="rate4" id="star4_2" type="radio">
+            <label title="2 stars" for="star4_2"></label>
+            <input value="1" name="rate4" id="star4_1" type="radio">
+            <label title="1 stars" for="star4_1"></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  Contact us: shirinabubaih@gmail.com | +123 456 7890 <br>
+  &copy; 2025 Shirin & Anoud Flowers Shop - All rights reserved.
+</footer>
+
+<script src="auth.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>

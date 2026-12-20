@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia&display=swap">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sofia', sans-serif;
+            margin: 0;
+            background: #CCE7C9;
+            font-size: 18px;
+        }
+
+        .header {
+            padding: 30px;
+            text-align: center;
+            background: #CCE7C9;
+        }
+
+        .header h1 {
+            font-size: 50px;
+            margin: 0;
+        }
+
+        /* Topnav */
+        .topnav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #333;
+            overflow: hidden;
+        }
+
+        .topnav a {
+            float: left;
+            display: block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        .topnav a img {
+            vertical-align: middle;
+            margin-right: 8px;
+            height: 24px;
+        }
+
+        .topnav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .topnav a.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .dropbtn {
+            color: white;
+            padding: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .dropdown {
+            width: 100%;
+
+        }
+
+        .dropdown-content {
+            display: none;
+            position: relative;
+            background-color: #f9f9f9;
+            width: 100%;
+            box-shadow: inset 0px 8px 16px 0px rgba(0,0,0,0.1);
+            flex-direction: column;
+        }
+
+        .dropdown-content a {
+            padding: 14px 20px;
+        }
+
+        .dropdown-content a:hover {background-color: #f1f1f1}
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Columns */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .leftcolumn {
+            flex: 25%;
+            padding: 20px;
+        }
+
+        .rightcolumn {
+            flex: 75%;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 20px;
+            text-align: center;
+            background: #ddd;
+            margin-top: 20px;
+        }
+
+        .fakeimg {
+            background-color: #aaa;
+            float: right;
+            width: 75%;
+            padding: 20px;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 800px) {
+            .leftcolumn, .rightcolumn {
+                flex: 100%;
+                padding: 0;
+            }
+        }
+
+        @media screen and (max-width: 400px) {
+            .topnav a {
+                float: none;
+                width: 100%;
+                text-align: left;
+            }
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+            float: right;
+        }
+
+        .input-field {
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            background-color: #E0F1C9;
+            color: #333;
+            border-radius: 4px;
+        }
+
+        .input-field::placeholder {
+            color: #666;
+        }
+
+        .change-btn {
+            background-color: #337D66;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .change-btn:hover {
+            background-color: #2b6d59;
+        }
+
+        /* Change */
+        button {
+            position: relative;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+            outline-offset: 4px;
+            transition: filter 250ms;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .shadow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            background: hsl(0deg 0% 0% / 0.25);
+            will-change: transform;
+            transform: translateY(2px);
+            transition: transform
+            600ms
+            cubic-bezier(.3, .7, .4, 1);
+        }
+
+        .edge {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            background: linear-gradient(
+                    to left,
+                    #4b6F69 0%,
+                    #2b6d59 8%,
+                    #2b6d59 92%,
+                    #4b6F69 100%
+            );
+        }
+
+        .front {
+            display: block;
+            position: relative;
+            padding: 12px 27px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            color: white;
+            background: #337D66;
+            will-change: transform;
+            transform: translateY(-4px);
+            transition: transform
+            600ms
+            cubic-bezier(.3, .7, .4, 1);
+        }
+
+        button:hover {
+            filter: brightness(110%);
+        }
+
+        button:hover .front {
+            transform: translateY(-6px);
+            transition: transform
+            250ms
+            cubic-bezier(.3, .7, .4, 1.5);
+        }
+
+        button:active .front {
+            transform: translateY(-2px);
+            transition: transform 34ms;
+        }
+
+        button:hover .shadow {
+            transform: translateY(4px);
+            transition: transform
+            250ms
+            cubic-bezier(.3, .7, .4, 1.5);
+        }
+
+        button:active .shadow {
+            transform: translateY(1px);
+            transition: transform 34ms;
+        }
+
+        button:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+
+        footer {
+            background-color: #7CB56E;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo-container">
+        <img id="logo" src="Logo.PNG" alt="Logo" style="max-width: 150px; height: auto;">
+    </div>
+    <h1>Flowers Shop</h1>
+</div>
+
+<div class="topnav">
+  <a class="brand" href="Home.html"><img src="Logo_w.png" alt="">Flowers Shop</a>
+  <a href="Home.html">Home</a>
+  <div class="dropdown" style="background-color: #f9f9f9">
+    <a class="dropbtn" href="Shop.html">Shop</a>
+    <div class="dropdown-content">
+      <a href="Shop.html">Flowers</a>
+      <a href="Shop2.html">Plant &amp; Seeds</a>
+      <a href="Shop3.html">Fertilizer</a>
+    </div>
+  </div>
+  <a href="Bouquet.html">Bouquet</a>
+  <a href="DIY.html">DIY Tutorials</a>
+  <a href="Cart.html">Cart<span class="cart-count"></span></a>
+  <a href="About_us.html">About Us</a>
+  <a class="active" href="Profile_Page.html" style="float:right;"><img src="profile-picture.png" alt="">Profile</a>
+</div>
+
+<div class="row">
+    <div class="leftcolumn">
+        <div class="card">
+            <h2>Welcome, <span data-user-name>guest</span>!</h2>
+            <p>This is your profile page. You can customize this area with your info.</p>
+        </div>
+    </div>
+    <div class="rightcolumn">
+        <div class="card" style="background-color: #8CC68C;">
+            <form style="display: flex; flex-direction: column; gap: 15px;">
+                <label for="name" style="color: white; font-weight: bold;">NAME</label>
+                <input type="text" id="name" name="name" class="input-field">
+
+                <label for="email" style="color: white; font-weight: bold;">EMAIL</label>
+                <input type="email" id="email" name="email" class="input-field" required>
+
+                <label for="job" style="color: white; font-weight: bold;">JOB</label>
+                <input type="text" id="job" name="job" class="input-field">
+
+                <label style="color: white; font-weight: bold;">CHANGE PASSWORD</label>
+                <input type="password" placeholder="NEW PASSWORD" class="input-field">
+                <input type="password" placeholder="CONFIRM PASSWORD" class="input-field">
+
+                <button>
+                    <span class="shadow"></span>
+                    <span class="edge"></span>
+                    <span class="front text"> CHANGE </span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    Contact us: shirinabubaih@gmail.com | +123 456 7890 <br>
+    &copy; 2025 Shirin & Anoud Flowers Shop - All rights reserved.
+</footer>
+
+
+<script src="auth.js"></script>
+<script src="cart.js"></script>
+<script>
+    const me = Auth.current();
+    if (!me) {
+        location.replace('Login.html?next=Profile_Page.html');
+    } else {
+        document.getElementById('name').value = me.name;
+        document.getElementById('email').value = me.email;
+        document.getElementById('job').value = me.job;
+    }
+
+    document.querySelector("form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const fields = document.querySelectorAll(".input-field");
+        const newPassword = fields[3].value;
+        const confirmPassword = fields[4].value;
+
+        if (newPassword || confirmPassword) {
+            if (newPassword !== confirmPassword) { alert("Passwords do not match. Please try again."); return; }
+            if (newPassword.length < 6) { alert("Password must be at least 6 characters."); return; }
+        }
+        const r = Auth.update({ name: fields[0].value, email: fields[1].value, job: fields[2].value });
+        if (!r.ok) { alert(r.error); return; }
+        if (newPassword) {
+            const p = Auth.changePassword(newPassword);
+            if (!p.ok) { alert(p.error); return; }
+        }
+        fields[3].value = fields[4].value = "";
+        document.querySelector("[data-user-name]").textContent = fields[0].value.trim();
+        alert(newPassword ? "Profile and password updated!" : "Profile updated!");
+    });
+</script>
+</body>
+</html>
